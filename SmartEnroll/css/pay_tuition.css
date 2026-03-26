@@ -1,0 +1,669 @@
+.dashboard-main {
+    max-width: min(1680px, calc(100vw - 40px));
+    padding: 42px 20px 56px;
+}
+
+.pay-layout {
+    display: grid;
+    grid-template-columns: 520px minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+    position: relative;
+    width: 100%;
+}
+
+.pay-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dde7f3;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.student-panel,
+.detail-panel {
+    padding: 32px;
+}
+
+.pay-alert {
+    margin-bottom: 18px;
+    padding: 15px 18px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.pay-alert.success {
+    background: #ecfdf3;
+    color: #027a48;
+    border-color: #abefc6;
+}
+
+.pay-alert.info {
+    background: #eff8ff;
+    color: #175cd3;
+    border-color: #b2ddff;
+}
+
+.pay-alert.error {
+    background: #fef3f2;
+    color: #b42318;
+    border-color: #fecdca;
+}
+
+.panel-top,
+.block-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.block-head {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.student-panel-top {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.panel-top h2,
+.block-head h3,
+.empty-state h2 {
+    color: var(--logo-blue);
+    margin-bottom: 6px;
+}
+
+.panel-top p,
+.block-head p,
+.empty-state p {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.search-box {
+    position: relative;
+    width: min(320px, 100%);
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #98a2b3;
+}
+
+.search-box input,
+.payment-form input,
+.payment-form textarea {
+    width: 100%;
+    border: 1px solid #dbe4f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-family: 'Poppins', sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+}
+
+.search-box input {
+    padding-left: 42px;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+.search-box input:focus,
+.payment-form input:focus,
+.payment-form textarea:focus {
+    outline: none;
+    border-color: var(--logo-blue-light);
+    box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.12);
+}
+
+.student-table-wrap {
+    overflow: auto;
+    max-height: 740px;
+    margin-top: 18px;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.student-table th,
+.student-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf2f7;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.student-table th {
+    background: #e9f2ff;
+    color: var(--logo-blue);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+}
+
+.student-card-list {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: calc(100vh - 210px);
+    overflow: auto;
+    padding-right: 8px;
+}
+
+.student-pick-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 20px;
+    border-radius: 22px;
+    border: 1px solid #e5ebf2;
+    background:
+        radial-gradient(circle at top right, rgba(30, 136, 229, 0.08), transparent 34%),
+        linear-gradient(180deg, #ffffff, #f8fbff);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.student-pick-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    border-color: #bfdbfe;
+}
+
+.student-pick-card.active {
+    border-color: #1e88e5;
+    box-shadow: 0 18px 34px rgba(30, 136, 229, 0.16);
+    background:
+        radial-gradient(circle at top right, rgba(253, 216, 53, 0.2), transparent 30%),
+        linear-gradient(135deg, #eef6ff, #ffffff 68%);
+}
+
+.student-pick-main strong {
+    display: block;
+    color: var(--logo-blue);
+    font-size: 17px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.student-pick-main span,
+.student-pick-meta span,
+.student-pick-meta small {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.student-pick-meta small {
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+.student-pick-action,
+.table-send-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #d0d5dd;
+    background: #ffffff;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.student-pick-action {
+    background: #f8fafc;
+}
+
+.student-pick-card.active .student-pick-action {
+    background: linear-gradient(135deg, #19325a, #1e88e5);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.selected-student-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+    gap: 24px;
+    padding: 30px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at top right, rgba(253, 216, 53, 0.3), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.12), transparent 28%),
+        linear-gradient(135deg, #16345d, #1e88e5 62%, #5ea8f2 100%);
+    color: #ffffff;
+    box-shadow: 0 22px 50px rgba(25, 50, 90, 0.2);
+}
+
+.selected-student-banner h2 {
+    margin: 6px 0 10px;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.82;
+}
+
+.selected-student-email {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 20px 22px;
+    align-self: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.selected-student-copy p {
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: 0.94;
+}
+
+.selected-student-email span,
+.summary-card span,
+.amount-preview span,
+.receipt-row span {
+    display: block;
+    font-size: 13px;
+    color: #667085;
+    line-height: 1.5;
+}
+
+.selected-student-email span {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.selected-student-email strong,
+.summary-card strong,
+.amount-preview strong,
+.receipt-row strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.summary-card {
+    padding: 22px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fbfdff, #f5f9ff);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.summary-card.accent {
+    background: linear-gradient(135deg, #fff3c5, #fff9e8);
+    border-color: #f3c44d;
+}
+
+.summary-card strong {
+    color: #101828;
+    font-size: 25px;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 22px;
+    align-items: start;
+}
+
+.card-block {
+    margin-top: 22px;
+    padding: 28px;
+    border-radius: 22px;
+    border: 1px solid #e8eef6;
+    background: linear-gradient(180deg, #ffffff, #fcfdff);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05);
+}
+
+.two-col .card-block {
+    margin-top: 0;
+    min-height: 100%;
+}
+
+.payment-form {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.payment-form label {
+    background: #ffffff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.payment-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+.payment-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.amount-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    border: 1px solid #e5e7eb;
+}
+
+.amount-preview strong {
+    color: var(--logo-blue);
+}
+
+.primary-btn,
+.secondary-btn,
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #fdd835, #f6bf26);
+    color: #111827;
+    box-shadow: 0 10px 22px rgba(246, 191, 38, 0.28);
+}
+
+.secondary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #19325a, #1e88e5);
+    color: #ffffff;
+    box-shadow: 0 14px 30px rgba(25, 50, 90, 0.18);
+}
+
+.cancel-btn {
+    text-decoration: none;
+    background: #ffffff;
+    color: #344054;
+    border: 1px solid #d0d5dd;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.cancel-btn:hover,
+.student-pick-card:hover .student-pick-action,
+.table-send-btn:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled,
+.table-send-btn:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.2);
+    opacity: 0.55;
+    transform: none;
+}
+
+.receipt-preview {
+    margin-top: 22px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at top right, rgba(30, 136, 229, 0.08), transparent 28%),
+        linear-gradient(180deg, #f8fbff, #ffffff);
+    border: 1px solid #dbeafe;
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #d0d5dd;
+}
+
+.receipt-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.receipt-row span {
+    color: #475467;
+}
+
+.receipt-row strong {
+    text-align: right;
+    color: #101828;
+}
+
+.receipt-send-form {
+    margin-top: 16px;
+}
+
+.receipt-empty,
+.empty-state {
+    text-align: center;
+    padding: 68px 28px;
+    border: 1px dashed #cfe0f5;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #f8fbff, #ffffff);
+}
+
+.empty-state i {
+    font-size: 40px;
+    color: #1e88e5;
+    margin-bottom: 16px;
+}
+
+.history-block {
+    margin-top: 22px;
+}
+
+.history-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.history-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+
+.history-table thead th:last-child {
+    border-top-right-radius: 16px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pill.sent {
+    background: #ecfdf3;
+    color: #027a48;
+}
+
+.status-pill.pending {
+    background: #fff4ed;
+    color: #b54708;
+}
+
+.table-send-form {
+    margin: 0;
+}
+
+.table-send-btn {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
+
+.back-left {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e88e5, #19325a);
+    border: 1px solid #1e88e5;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(30, 136, 229, 0.35);
+}
+
+.student-header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.student-header-title {
+    text-align: left;
+}
+
+.student-card-list::-webkit-scrollbar,
+.student-table-wrap::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.student-card-list::-webkit-scrollbar-thumb,
+.student-table-wrap::-webkit-scrollbar-thumb {
+    background: #c8d6e8;
+    border-radius: 999px;
+}
+
+.student-card-list::-webkit-scrollbar-track,
+.student-table-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+@media (max-width: 1180px) {
+    .dashboard-main {
+        max-width: min(1280px, calc(100vw - 28px));
+        padding: 34px 14px 48px;
+    }
+
+    .pay-layout,
+    .two-col,
+    .selected-student-banner,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main {
+        max-width: calc(100vw - 20px);
+        padding: 24px 10px 36px;
+    }
+
+    .panel-top,
+    .student-panel-top,
+    .block-head,
+    .form-grid,
+    .amount-preview {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .student-pick-card {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+    }
+
+    .pay-layout {
+        gap: 18px;
+    }
+
+    .student-panel,
+    .detail-panel,
+    .card-block {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .student-table th,
+    .student-table td,
+    .receipt-row {
+        white-space: normal;
+    }
+
+    .receipt-row {
+        flex-direction: column;
+    }
+}
